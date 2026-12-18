@@ -1,59 +1,323 @@
 <!doctype html>
-<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Review inbox | id8nxt</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f5f6f4;color:#202d2c;font:15px/1.55 system-ui}header,main{max-width:1160px;margin:auto;padding:22px 4vw}header,nav,footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{justify-content:space-between;border-bottom:1px solid #d8dedb}b{font-size:22px;letter-spacing:-1px}small,label{font-weight:600;color:#526461}#mode{background:#ffedc4;color:#714914;padding:6px 12px;border-radius:6px}h1{font-size:32px;letter-spacing:-1px;margin:0 0 14px}button,select,textarea{font:inherit;color:inherit;border:1px solid #ccd6d2;background:white;border-radius:7px;padding:10px 14px;min-height:44px}button,select{cursor:pointer}button:hover{border-color:#117164}section{display:grid;grid-template-columns:minmax(240px,34%) 1fr;background:white;border:1px solid #dbe2de;border-radius:12px;overflow:hidden;margin-top:18px}aside{max-height:65vh;overflow:auto;border-right:1px solid #dbe2de}aside button{width:100%;display:block;text-align:left;border:0;border-radius:0;border-bottom:1px solid #e1e7e3;padding:15px 20px;overflow-wrap:anywhere}aside button[aria-current=true]{background:#e3f3ed;box-shadow:inset 4px 0 #167465}article{min-width:0;padding:clamp(16px,3vw,36px);overflow-wrap:anywhere}h2{margin:0;font-size:22px}p{white-space:pre-wrap}#reason{background:#f4f5f1;padding:12px;font-size:14px;border-radius:6px}textarea{width:100%;display:block;margin:8px 0 16px;resize:vertical;min-height:155px}#approve{background:#116458;color:white;border:none}#reject{color:#992f21}#notice{color:#913726}select{max-width:100%}@media(max-width:680px){section{display:block}aside{max-height:155px;border-bottom:1px solid #dbe2de}footer button{flex:1;padding:10px 6px}main{padding-top:12px}h1{font-size:26px}textarea{font-size:16px}}
+:root{--ink:#182c30;--muted:#596c70;--line:#dce4e4;--accent:#00685c;--soft:#e4f4ee;--out:cubic-bezier(.22,1,.36,1);caret-color:var(--accent)}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;font:15px/1.5 system-ui,sans-serif;color:var(--ink);background:#f5f7f7}
+::selection{background:#aee6d5;color:var(--ink)}
+:focus-visible{outline:2px solid #188f82;outline-offset:-3px}
+svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.8;flex:none}
+header,nav,footer,.line,.search,label,button{display:flex;align-items:center;gap:9px}
+header{height:64px;padding:0 28px;background:#132f33;color:white;gap:12px}
+header svg:first-child{color:#86e3c4}
+header>svg{width:29px;height:29px}
+header b{font-size:23px;letter-spacing:-1px}
+header span{border-left:1px solid #496267;padding-left:18px;margin-left:7px;color:#dae7e6}
+#mode{color:#ffcd99}
+button,select,input,textarea{color:inherit;font:inherit;background:none;border:0;min-width:0}
+button,select{cursor:pointer;border-radius:8px;min-height:42px;padding:0 14px;font-size:14px;font-weight:550;justify-content:center;transition:background .18s,color .18s,transform .18s var(--out)}
+button:hover,select:hover{background:#eef3f2}
+button:active{transform:scale(.97)}
+button:disabled{cursor:default;opacity:.5;transform:none}
+#reset{margin-left:auto;color:white}
+#reset:hover{background:#284448}
+#reset:hover svg{transform:rotate(-45deg)}
+svg{transition:transform .2s var(--out)}
+main{display:grid;grid-template-columns:clamp(340px,31vw,450px) 1fr;height:calc(100dvh - 64px)}
+section{background:white;border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
+.tools{padding:20px 22px 16px;border-bottom:1px solid var(--line)}
+h1{font-size:22px;letter-spacing:-.6px;margin:0}
+#count{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+select{margin-left:auto;padding:0 5px;color:var(--accent);max-width:60%}
+.search{margin-top:12px;background:#f4f6f6;border:1px solid transparent;padding:0 12px;height:43px;border-radius:8px;color:var(--muted)}
+.search:focus-within,.composer:focus-within{border-color:#339889;box-shadow:0 0 0 3px #198b7612;background:white}
+input{width:100%;outline:none!important;color:var(--ink)}
+aside,article{overflow:auto;overscroll-behavior:contain;scroll-padding:5px}
+aside button{display:block;width:100%;text-align:left;padding:16px 23px;border-bottom:1px solid #e8eded;border-radius:0;transition:background .18s}
+aside button[aria-current=true]{background:var(--soft)}
+aside button:active{transform:none}
+aside small{display:block;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+aside strong{font-size:15px;font-weight:630;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+aside small{font-size:14px;color:var(--muted);font-weight:400;margin-top:4px}
+aside .line{justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:6px}
+.status{flex:none;display:flex;gap:6px;align-items:center}
+.status:before{content:"";width:7px;height:7px;background:#c67a2e;border-radius:50%}
+.good{color:var(--accent)}
+.good:before{background:#139875}
+.done:before{background:#829298}
+#empty{padding:22px;color:var(--muted)}
+article{min-width:0;overflow-wrap:anywhere}
+nav{padding:10px 4%;border-bottom:1px solid var(--line);background:white;color:var(--muted);font-size:14px;gap:4px}
+nav button{width:42px;padding:0}
+#position{margin-left:auto;font-variant-numeric:tabular-nums;margin-right:9px}
+#back{display:none}
+#content{width:min(88%,800px);margin:clamp(26px,5vh,62px) auto}
+h2{font-size:clamp(24px,2.2vw,32px);line-height:1.25;letter-spacing:-.035em;margin:0 0 18px}
+#body{white-space:pre-wrap;font-size:17px;line-height:1.65;margin:0 0 26px}
+#info{display:flex;align-items:flex-start;gap:11px;color:#805020;font-size:14px;padding:16px 0;border-block:1px solid var(--line)}
+#info svg{margin-top:2px}
+#info.good{color:var(--accent)}
+#age,#hint,#dirty{font-size:13px;color:var(--muted)}
+#age{margin-top:4px}
+details{margin-top:8px;color:var(--muted)}
+summary{cursor:pointer}
+.composer{background:white;border:1px solid #d4dede;border-radius:12px;margin-top:30px;transition:border-color .2s,box-shadow .2s}
+label{font-weight:620;padding:18px 21px 0}
+#dirty{margin-left:auto;font-weight:450}
+textarea{width:100%;height:clamp(145px,20vh,260px);padding:16px 21px;display:block;resize:vertical;outline:none!important;font-size:16px;line-height:1.65}
+footer{border-top:1px solid #e7ecec;padding:13px;flex-wrap:wrap}
+#reject{color:#a43b35;margin-right:auto}
+#reject:hover{background:#fff1ef}
+#edit{border:1px solid var(--line)}
+#approve{background:var(--accent);color:white;padding:0 20px}
+#approve:hover{background:#005548}
+#hint{margin:12px 2px}
+#notice{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#132f33;color:white;border-radius:9px;padding:12px 20px;width:max-content;max-width:92vw;pointer-events:none}
+#notice:empty{display:none}
+@media(prefers-reduced-motion:no-preference){
+ .enter{animation:enter .32s var(--out)}
+ @keyframes enter{from{opacity:.45;translate:0 6px}to{opacity:1;translate:0 0}}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:780px){
+ header{height:56px;padding:0 14px;gap:7px}header span{display:none}header b{font-size:20px}
+ main{display:block;height:calc(100dvh - 56px)}
+ section,article{height:100%}
+ main:not(.reading) article,.reading section{display:none}
+ #back{display:flex;width:auto;padding:0 8px}
+ #ticket{display:none}
+ #content{width:91%;margin:22px auto}
+ footer{gap:6px;padding:9px}
+ footer button,#approve{padding:0 10px;min-height:44px}
+ input{font-size:16px}
+ #reject svg{display:none}
+ #notice{top:0;bottom:auto;min-height:56px;width:100%;max-width:100%;border-radius:0;text-align:center;padding:16px}
+}
 </style>
-<header><b>id8nxt &nbsp; <small>Support</small></b><span id="mode" hidden>Auto-send enabled</span></header>
-<main><h1>Review inbox</h1>
-<nav><select id="filter" aria-label="Filter messages"><option>Pending</option><option>Would auto-send</option><option>Other routes</option><option>All messages</option></select><span id="count"></span></nav>
-<section><aside></aside><article><h2></h2><p id="body"></p><p id="reason"></p>
-<label for="draft">Reply draft</label><textarea id="draft" maxlength="6000"></textarea>
-<footer><button id="approve">Approve</button><button id="edit">Save edit</button><button id="reject">Reject</button></footer>
-<small id="hint"></small></article></section><p role="status" id="notice"></p></main>
+<header><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M3 8l11 7 11-7M3 8v13h22V8L14 3zM3 25h22"/></svg><b>id8nxt</b><span>Support inbox</span><strong id="mode" hidden>Auto-send enabled</strong><button id="reset" hidden data-icon="reset">Reset demo</button></header>
+<main>
+<section aria-label="Message list">
+<div class="tools"><div class="line"><h1>Inbox</h1><span id="count"></span>
+<select id="filter" aria-label="Filter messages"><option>Pending</option><option>Would auto-send</option><option>Needs review</option><option>Other routes</option><option>Reviewed</option><option>All messages</option></select></div>
+<div class="search" data-icon="search"><input type="search" placeholder="Search messages or ticket ID" aria-label="Search messages or ticket ID"></div></div>
+<aside></aside><div id="empty" hidden></div>
+</section>
+<article hidden>
+<nav><button id="back" data-icon="prev">Inbox</button><span id="ticket"></span><span id="position"></span>
+<button id="prev" aria-label="Previous message" data-icon="prev"></button><button id="next" aria-label="Next message" data-icon="next"></button></nav>
+<div id="content">
+<h2 tabindex="-1"></h2><p id="body"></p>
+<div id="info"><div><strong id="reason"></strong><div id="age"></div>
+<details><summary>Review details</summary><div id="more"></div></details></div></div>
+<div class="composer">
+<label for="draft" data-icon="reply">Reply draft<span id="dirty"></span></label>
+<textarea id="draft" maxlength="6000" placeholder="Write a reply"></textarea>
+<footer><button id="reject" data-icon="close">Reject</button><button id="edit">Save edit</button><button id="approve" data-icon="check">Approve</button></footer>
+</div><p id="hint"></p>
+</div></article></main>
+<div role="status" id="notice"></div>
 <script>
-const el=s=>document.querySelector(s),draft=el('#draft'),filter=el('#filter')
-let rows=[],current
+const el=s=>document.querySelector(s)
+const draft=el('#draft'),filter=el('#filter'),search=el('input'),main=el('main')
+const paths={
+ search:'M17 17l5 5 M19 11a8 8 0 1 1-16 0 8 8 0 1 1 16 0',
+ prev:'M15 6l-6 6 6 6',next:'M9 6l6 6-6 6',close:'M6 6l12 12M6 18L18 6',
+ check:'M4 12l5 5 11-11',reply:'M10 5l-7 6 7 6M4 11h8q9 0 9 9',
+ reset:'M3 5v6h6M3 11a9 9 0 1 1 2 7',
+ info:'M12 11v5M12 8h.01M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0'
+}
+function icon(name){return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+paths[name]+'"/></svg>'}
+document.querySelectorAll('[data-icon]').forEach(node=>node.insertAdjacentHTML('afterbegin',icon(node.dataset.icon)))
+const seed=el('#seed'), edits=new Map()
 const route=r=>r.suggested_route||r.lane
 const pending=r=>route(r)==='approval'&&['pending','edited'].includes(r.review_status)
-function show(r,btn){
- current=r
- document.querySelectorAll('aside button').forEach(b=>b.setAttribute('aria-current',b===btn))
- el('h2').textContent=r.subject||'No subject'
- el('#body').textContent=r.body
- el('#reason').textContent=[r.review_status,...r.reasons,...Object.entries(r.ticket_age_seconds).map(([id,s])=>id+' data age '+Math.round(s/60)+' min')].join(' · ').replaceAll('_',' ')
- draft.value=r.draft
- draft.readOnly=!pending(r)
- el('footer').style.display=pending(r)?'flex':'none'
- el('#hint').textContent=pending(r)?'Approval saves the reply for separate dispatch.':route(r).replaceAll('_',' ')
+const reviewed=r=>!['pending','edited'].includes(r.review_status)
+const eligible=r=>r.would_auto_send&&!reviewed(r)
+const filters=[pending,eligible,r=>pending(r)&&!eligible(r),r=>route(r)!=='approval',reviewed,()=>true]
+const reasons={
+ watch_only:'Eligible for auto-send',repeat_today:'Repeat contact today',unknown_ticket:'Ticket not found',
+ ticket_count:'Check the ticket ID',invalid_or_past_slot:'Check the appointment time',owner_mismatch:'Sender does not match the ticket owner',
+ sender_unverified:'Sender not verified',ticket_not_eligible:'Check ticket status',stale_ticket:'Ticket data needs refreshing',
+ model_failure:'Draft unavailable',not_status_only:'Request needs review',not_status_intent:'Not a status enquiry',
+ noncanonical_draft:'Check the reply against the ticket',incomplete_facts:'Missing ticket facts',fact_mismatch:'Ticket facts do not match',
+ output_personal_data:'Personal details removed',unsupported_language:'Language needs review',not_current_email:'Check the message date',
+ 'risk:refund':'Refund request','risk:legal':'Legal concern','risk:personal_data':'Personal information',
+ 'risk:safety':'Safety concern','risk:misconduct':'Staff complaint','risk:cancellation':'Cancellation request',
+ accounts:'Send to accounts',no_reply:'No reply needed',auto:'Automatic reply'
 }
-function render(){
- const list=rows.filter(r=>[pending(r),r.would_auto_send,route(r)!=='approval',true][filter.selectedIndex])
- el('#count').textContent=list.length+' of '+rows.length+' messages'
- el('article').hidden=!list.length
+const human=s=>reasons[s]||s.replaceAll('_',' ').replace(/^./,c=>c.toUpperCase())
+function title(r){
+ if(route(r)!=='approval')return human(route(r))
+ if(r.reasons.includes('repeat_today'))return 'Status follow-up'
+ if(r.would_auto_send)return 'Ticket status'
+ return r.reasons[0]?.startsWith('risk:')?human(r.reasons[0]):r.subject||'No subject'
+}
+function status(r){
+ if(reviewed(r)||r.review_status==='edited')return human(r.review_status)
+ if(route(r)!=='approval')return human(route(r))
+ return eligible(r)?'Would auto-send':'Needs review'
+}
+let rows=[],list=[],current,index=0,timer,busy=false
+function notify(text){
+ const n=el('#notice')
+ n.textContent=text
+ n.className='enter'
+ clearTimeout(timer)
+ timer=setTimeout(()=>n.textContent='',3300)
+}
+function update(){
+ el('#dirty').textContent=edits.has(current.id)?'Unsaved changes':''
+ el('[aria-current=true] .status').textContent=edits.has(current.id)?'Unsaved':status(current)
+ el('#edit').disabled=busy||!edits.has(current.id)||!draft.value.trim()
+ el('#approve').disabled=busy||!draft.value.trim()
+ el('#reject').disabled=busy
+}
+function show(i,open=false){
+ if(!list[i])return
+ index=i
+ const r=current=list[i]
+ const buttons=el('aside').children
+ for(const button of buttons)button.setAttribute('aria-current',button===buttons[i])
+ buttons[i].scrollIntoView({block:'nearest'})
+ el('article').hidden=false
+ if(open){
+  main.classList.add('reading')
+  if(matchMedia('(max-width:780px)').matches)el('#back').focus()
+ }
+ el('#ticket').textContent=r.ticket_ids.join(', ')||'No ticket linked'
+ el('#position').textContent=(i+1)+' of '+list.length
+ el('#prev').disabled=i===0
+ el('#next').disabled=i===list.length-1
+ el('h2').textContent=title(r)
+ el('#body').textContent=r.body
+ const info=el('#info')
+ info.querySelector('svg')?.remove()
+ info.insertAdjacentHTML('afterbegin',icon(eligible(r)?'check':'info'))
+ info.classList.toggle('good',eligible(r))
+ const why=route(r)==='approval'?r.reasons.map(human):[human(route(r))]
+ const guidance={
+  'risk:refund':'Review the refund request before making a commitment.',
+  'risk:personal_data':'Check the reply for personal details.',
+  'risk:cancellation':'Confirm the booking before cancelling.',
+  'risk:legal':'Review the legal concern before replying.',
+  'risk:safety':'Review this safety concern urgently.',
+  'risk:misconduct':'Review the reported staff conduct.',
+  repeat_today:'This ticket already received a message today.',
+  watch_only:'Eligible for auto-send',
+ }
+ el('#reason').textContent=reviewed(r)?status(r):guidance[r.reasons[0]]||why[0]||status(r)
+ el('#age').textContent=Object.entries(r.ticket_age_seconds).map(([id,s])=>id+' updated '+(s<0?'after lookup':s>=3600?Math.floor(s/3600)+'h before lookup':Math.floor(s/60)+' min before lookup')).join(' · ')
+ const more=reviewed(r)?why:why.slice(1)
+ if(r.subject&&title(r)!==r.subject&&!r.ticket_ids.includes(r.subject))more.unshift('Subject: '+r.subject)
+ el('details').open=false
+ el('details').hidden=!more.length
+ el('#more').textContent=more.join(' · ')
+ draft.value=edits.get(r.id)??r.draft
+ draft.readOnly=!pending(r)
+ el('.composer').hidden=!pending(r)&&!draft.value
+ el('footer').hidden=!pending(r)
+ el('#hint').textContent=pending(r)?(seed?'Changes stay in this tab. No email will be sent.':'Approved replies are sent separately.'):''
+ update()
+ el('article').scrollTop=0
+ const content=el('#content')
+ content.classList.remove('enter')
+ void content.offsetWidth
+ content.classList.add('enter')
+}
+function render(id, fallback=0){
+ const query=search.value.trim().toLowerCase()
+ list=rows.filter(filters[filter.selectedIndex]).filter(r=>[r.subject,r.body,title(r),...r.ticket_ids].join(' ').toLowerCase().includes(query))
+ el('#count').textContent=list.length
+ el('#empty').hidden=!!list.length
+ el('#empty').textContent=query?'No matches. Try a different ticket ID or phrase.':'No messages in this view.'
  el('aside').replaceChildren()
  list.forEach((r,i)=>{
- const b=document.createElement('button'),tag=document.createElement('small')
- tag.textContent=r.would_auto_send?'Would auto-send':route(r)!=='approval'?route(r).replaceAll('_',' '):r.review_status
- b.append(r.subject||'No subject',document.createElement('br'),tag)
- b.onclick=()=>show(r,b)
- el('aside').append(b)
- if(!i)show(r,b)
+  const b=document.createElement('button')
+  b.innerHTML='<span class="line"><strong></strong><span class="status"></span></span><small></small>'
+  const tag=b.querySelector('.status')
+  tag.textContent=edits.has(r.id)?'Unsaved':status(r)
+  tag.classList.add(eligible(r)?'good':pending(r)?'review':'done')
+  b.querySelector('strong').textContent=r.ticket_ids[0]||title(r)
+  b.querySelector('small').textContent=r.body
+  b.onclick=()=>show(i,true)
+  el('aside').append(b)
  })
+ if(!list.length){
+  main.classList.remove('reading')
+  el('article').hidden=true
+  current=null
+  return
+ }
+ const selected=list.findIndex(r=>r.id===id)
+ show(selected<0?Math.min(fallback,list.length-1):selected)
 }
 async function load(){
- if(location.protocol==='file:'){el('#notice').textContent='Run make review and open http://127.0.0.1:8765 to review messages.';return}
- const data=await (await fetch('/queue')).json()
- rows=data.rows
- el('#mode').hidden=!data.auto
+ if(seed){
+  rows=JSON.parse(sessionStorage.getItem('reviews')||seed.textContent)
+  el('#reset').hidden=false
+ }else{
+  const res=await fetch('/queue')
+  if(!res.ok)throw Error('Could not open the inbox.')
+  const data=await res.json()
+  rows=data.rows
+  el('#mode').hidden=!data.auto
+ }
  render()
 }
-filter.onchange=render
-el('footer').onclick=async e=>{
- if(!e.target.id)return
- const res=await fetch('/review',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:current.id,version:current.version,action:e.target.id,draft:draft.value})})
- el('#notice').textContent=res.ok?'Review saved.':await res.json()
- if(res.ok)await load()
+filter.onchange=()=>render()
+search.oninput=()=>render(current?.id)
+el('#prev').onclick=()=>show(index-1)
+el('#next').onclick=()=>show(index+1)
+el('#back').onclick=()=>{
+ main.classList.remove('reading')
+ el('[aria-current=true]')?.focus()
 }
-load()
+draft.oninput=()=>{
+ if(draft.value===current.draft)edits.delete(current.id)
+ else edits.set(current.id,draft.value)
+ update()
+}
+window.onbeforeunload=e=>{if(edits.size)e.preventDefault()}
+el('#reset').onclick=()=>{
+ if(!confirm('Reset all reviews and edits in this tab?'))return
+ sessionStorage.removeItem('reviews')
+ edits.clear()
+ search.value=''
+ filter.selectedIndex=0
+ main.classList.remove('reading')
+ load()
+ notify('Demo reset')
+}
+el('footer').onclick=async e=>{
+ const action=e.target.closest('button')?.id
+ if(!action||busy||!current||!pending(current))return
+ const r=current,value=draft.value
+ if(action==='reject'&&!confirm('Reject this draft and remove it from pending reviews?'))return
+ busy=true
+ main.inert=true
+ update()
+ try{
+  if(!seed){
+   const res=await fetch('/review',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:r.id,version:r.version,action,draft:value})})
+   if(!res.ok)throw Error(await res.json())
+  }
+  const updated={...r,review_status:{edit:'edited',approve:'approved',reject:'rejected'}[action],draft:action==='reject'?r.draft:value,version:r.version+1}
+  const nextRows=rows.map(row=>row===r?updated:row)
+  if(seed)sessionStorage.setItem('reviews',JSON.stringify(nextRows))
+  rows=nextRows
+  edits.delete(r.id)
+  render(r.id,index)
+  notify({edit:'Changes saved',approve:'Reply approved',reject:'Draft rejected'}[action])
+ }catch(error){notify(error.message||'Could not save the review.')}
+ finally{
+  busy=false
+  main.inert=false
+  if(current)update()
+ }
+}
+load().catch(()=>{el('#empty').hidden=false;el('#empty').textContent='Unable to load messages. Check the review server and reload.'})
 </script></html>
