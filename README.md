@@ -2,6 +2,14 @@
 
 [Client note](NOTE.md) · [Revised plan](docs/PLAN.md)
 
+## Demo
+
+[Watch the 67-second walkthrough](demo/id8nxt-demo.mp4) · [Download subtitles](demo/id8nxt-demo.srt)
+
+See how the inbox checks a ticket update, flags a refund request and lets an agent edit and approve the reply. The demo uses 24 synthetic emails with sending disabled.
+
+## Run locally
+
 Use Python 3.11+, uv and Make. Run from this directory.
 
 ```sh
