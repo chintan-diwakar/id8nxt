@@ -1,0 +1,44 @@
+1
+00:00:00,000 --> 00:00:05,900
+Here are twenty-four sample emails. Which ones could your team safely answer automatically?
+
+2
+00:00:05,900 --> 00:00:11,900
+OpenAI drafted the replies. Code checks each one. In watch mode, nothing goes out.
+
+3
+00:00:11,900 --> 00:00:16,700
+Filter by Would Auto Send. Just seven messages qualify.
+
+4
+00:00:16,700 --> 00:00:23,200
+This customer wants a ticket update. The appointment matches the record, right down to the time slot.
+
+5
+00:00:23,200 --> 00:00:29,300
+Here's a second request about the same ticket. The repeat contact rule sends it to a person.
+
+6
+00:00:29,300 --> 00:00:34,100
+The system also hides phone numbers before the model sees the email.
+
+7
+00:00:34,100 --> 00:00:41,300
+Now look at this refund request. Even if the model misses the risk, the rules block automatic delivery.
+
+8
+00:00:41,300 --> 00:00:47,700
+The agent can edit the reply, ask a useful question, and avoid promising a refund.
+
+9
+00:00:47,700 --> 00:00:52,200
+Approving saves the reply. Sending is a separate step.
+
+10
+00:00:52,200 --> 00:00:59,600
+Two messages take other routes. The supplier invoice is marked for accounts, and the sales pitch needs no reply.
+
+11
+00:00:59,600 --> 00:01:07,000
+That leaves fifteen cases for human judgment. Seven routine updates could be automated, and two go elsewhere.
+
