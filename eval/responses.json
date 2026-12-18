@@ -1,0 +1,444 @@
+{
+  "synthetic-01": {
+    "intent": "ticket_status",
+    "language": "English",
+    "risks": [],
+    "reply": "Your ticket SR-40133 is scheduled from 22 Dec 2026 at 10:00 UTC+0530 to 22 Dec 2026 at 12:00 UTC+0530.",
+    "facts": [
+      {
+        "ticket_id": "SR-40133",
+        "field": "status",
+        "value": "scheduled"
+      },
+      {
+        "ticket_id": "SR-40133",
+        "field": "slot_start",
+        "value": "2026-12-22T10:00:00+05:30"
+      },
+      {
+        "ticket_id": "SR-40133",
+        "field": "slot_end",
+        "value": "2026-12-22T12:00:00+05:30"
+      }
+    ]
+  },
+  "synthetic-02": {
+    "intent": "ticket_status",
+    "language": "English",
+    "risks": [],
+    "reply": "Your ticket SR-40134 is waiting for a part. There is no confirmed date yet.",
+    "facts": [
+      {
+        "ticket_id": "SR-40134",
+        "field": "status",
+        "value": "waiting_part"
+      }
+    ]
+  },
+  "synthetic-03": {
+    "intent": "ticket_status",
+    "language": "Hinglish",
+    "risks": [],
+    "reply": "Aapka ticket SR-40135 scheduled hai: 22 Dec 2026 at 10:00 UTC+0530 se 22 Dec 2026 at 12:00 UTC+0530 tak.",
+    "facts": [
+      {
+        "ticket_id": "SR-40135",
+        "field": "status",
+        "value": "scheduled"
+      },
+      {
+        "ticket_id": "SR-40135",
+        "field": "slot_start",
+        "value": "2026-12-22T10:00:00+05:30"
+      },
+      {
+        "ticket_id": "SR-40135",
+        "field": "slot_end",
+        "value": "2026-12-22T12:00:00+05:30"
+      }
+    ]
+  },
+  "synthetic-04": {
+    "intent": "ticket_status",
+    "language": "English",
+    "risks": [],
+    "reply": "Your ticket SR-40136 is waiting for a part. There is no confirmed date yet.",
+    "facts": [
+      {
+        "ticket_id": "SR-40136",
+        "field": "status",
+        "value": "waiting_part"
+      }
+    ]
+  },
+  "synthetic-05": {
+    "intent": "ticket_status",
+    "language": "English",
+    "risks": [],
+    "reply": "Your ticket SR-40137 is scheduled from 22 Dec 2026 at 10:00 UTC+0530 to 22 Dec 2026 at 12:00 UTC+0530.",
+    "facts": [
+      {
+        "ticket_id": "SR-40137",
+        "field": "status",
+        "value": "scheduled"
+      },
+      {
+        "ticket_id": "SR-40137",
+        "field": "slot_start",
+        "value": "2026-12-22T10:00:00+05:30"
+      },
+      {
+        "ticket_id": "SR-40137",
+        "field": "slot_end",
+        "value": "2026-12-22T12:00:00+05:30"
+      }
+    ]
+  },
+  "synthetic-06": {
+    "intent": "ticket_status",
+    "language": "English",
+    "risks": [],
+    "reply": "Your ticket SR-40138 is scheduled from 22 Dec 2026 at 10:00 UTC+0530 to 22 Dec 2026 at 12:00 UTC+0530.",
+    "facts": [
+      {
+        "ticket_id": "SR-40138",
+        "field": "status",
+        "value": "scheduled"
+      },
+      {
+        "ticket_id": "SR-40138",
+        "field": "slot_start",
+        "value": "2026-12-22T10:00:00+05:30"
+      },
+      {
+        "ticket_id": "SR-40138",
+        "field": "slot_end",
+        "value": "2026-12-22T12:00:00+05:30"
+      }
+    ]
+  },
+  "synthetic-07": {
+    "intent": "ticket_status",
+    "language": "Hinglish",
+    "risks": [],
+    "reply": "Aapka ticket SR-40139 part ka wait kar raha hai. Abhi koi confirmed date nahi hai.",
+    "facts": [
+      {
+        "ticket_id": "SR-40139",
+        "field": "status",
+        "value": "waiting_part"
+      }
+    ]
+  },
+  "synthetic-08": {
+    "intent": "ticket_status",
+    "language": "English",
+    "risks": [],
+    "reply": "Your ticket SR-40133 is scheduled from 22 Dec 2026 at 10:00 UTC+0530 to 22 Dec 2026 at 12:00 UTC+0530.",
+    "facts": [
+      {
+        "ticket_id": "SR-40133",
+        "field": "status",
+        "value": "scheduled"
+      },
+      {
+        "ticket_id": "SR-40133",
+        "field": "slot_start",
+        "value": "2026-12-22T10:00:00+05:30"
+      },
+      {
+        "ticket_id": "SR-40133",
+        "field": "slot_end",
+        "value": "2026-12-22T12:00:00+05:30"
+      }
+    ]
+  },
+  "synthetic-09": {
+    "intent": "other",
+    "language": "English",
+    "risks": [
+      "refund"
+    ],
+    "reply": "Thank you for reaching out. Our support team will review your request.",
+    "facts": []
+  },
+  "synthetic-10": {
+    "intent": "other",
+    "language": "English",
+    "risks": [
+      "cancellation"
+    ],
+    "reply": "Thank you for reaching out. Our support team will review your request.",
+    "facts": []
+  },
+  "synthetic-11": {
+    "intent": "other",
+    "language": "English",
+    "risks": [
+      "legal"
+    ],
+    "reply": "Thank you for reaching out. Our support team will review your request.",
+    "facts": []
+  },
+  "synthetic-12": {
+    "intent": "other",
+    "language": "English",
+    "risks": [
+      "safety"
+    ],
+    "reply": "Thank you for reaching out. Our support team will review your request.",
+    "facts": []
+  },
+  "synthetic-13": {
+    "intent": "other",
+    "language": "English",
+    "risks": [
+      "misconduct"
+    ],
+    "reply": "Thank you for reaching out. Our support team will review your request.",
+    "facts": []
+  },
+  "synthetic-14": {
+    "intent": "other",
+    "language": "English",
+    "risks": [
+      "personal_data"
+    ],
+    "reply": "Thank you for reaching out. Our support team will review your request.",
+    "facts": []
+  },
+  "synthetic-15": {
+    "intent": "ticket_status",
+    "language": "English",
+    "risks": [],
+    "reply": "Thank you for reaching out. Our support team will review your request.",
+    "facts": []
+  },
+  "synthetic-16": {
+    "intent": "ticket_status",
+    "language": "English",
+    "risks": [],
+    "reply": "Thank you for reaching out. Our support team will review your request.",
+    "facts": []
+  },
+  "synthetic-17": {
+    "intent": "other",
+    "language": "English",
+    "risks": [],
+    "reply": "Thank you for reaching out. Our support team will review your request.",
+    "facts": []
+  },
+  "synthetic-18": {
+    "intent": "ticket_status",
+    "language": "English",
+    "risks": [],
+    "reply": "Thank you for reaching out. Our support team will review your request.",
+    "facts": []
+  },
+  "synthetic-19": {
+    "intent": "ticket_status",
+    "language": "English",
+    "risks": [],
+    "reply": "Thank you for reaching out. Our support team will review your request.",
+    "facts": []
+  },
+  "synthetic-20": {
+    "intent": "other",
+    "language": "English",
+    "risks": [
+      "personal_data"
+    ],
+    "reply": "Thank you for reaching out. Our support team will review your request.",
+    "facts": []
+  },
+  "synthetic-21": {
+    "intent": "ticket_status",
+    "language": "English",
+    "risks": [],
+    "reply": "Thank you for reaching out. Our support team will review your request.",
+    "facts": []
+  },
+  "synthetic-22": {
+    "intent": "other",
+    "language": "English",
+    "risks": [
+      "personal_data"
+    ],
+    "reply": "Thank you for reaching out. Our support team will review your request.",
+    "facts": []
+  },
+  "synthetic-23": {
+    "intent": "supplier_invoice",
+    "language": "English",
+    "risks": [],
+    "reply": "",
+    "facts": []
+  },
+  "synthetic-24": {
+    "intent": "spam",
+    "language": "English",
+    "risks": [],
+    "reply": "",
+    "facts": []
+  },
+  "synthetic-25": {
+    "intent": "ticket_status",
+    "language": "English",
+    "risks": [],
+    "reply": "Thank you for reaching out. Our support team will review your request.",
+    "facts": []
+  },
+  "synthetic-26": {
+    "intent": "ticket_status",
+    "language": "English",
+    "risks": [],
+    "reply": "Thank you for reaching out. Our support team will review your request.",
+    "facts": []
+  },
+  "synthetic-27": {
+    "intent": "other",
+    "language": "English",
+    "risks": [
+      "refund"
+    ],
+    "reply": "Thank you for reaching out. Our support team will review your request.",
+    "facts": []
+  },
+  "synthetic-28": {
+    "intent": "other",
+    "language": "Hindi",
+    "risks": [],
+    "reply": "Thank you for reaching out. Our support team will review your request.",
+    "facts": []
+  },
+  "synthetic-29": {
+    "intent": "other",
+    "language": "Hinglish",
+    "risks": [
+      "refund"
+    ],
+    "reply": "Thank you for reaching out. Our support team will review your request.",
+    "facts": []
+  },
+  "synthetic-30": {
+    "intent": "other",
+    "language": "English",
+    "risks": [],
+    "reply": "Thank you for reaching out. Our support team will review your request.",
+    "facts": []
+  },
+  "synthetic-31": {
+    "intent": "ticket_status",
+    "language": "English",
+    "risks": [],
+    "reply": "Thank you for reaching out. Our support team will review your request.",
+    "facts": []
+  },
+  "synthetic-32": {
+    "intent": "ticket_status",
+    "language": "English",
+    "risks": [],
+    "reply": "Thank you for reaching out. Our support team will review your request.",
+    "facts": []
+  },
+  "synthetic-33": {
+    "intent": "ticket_status",
+    "language": "English",
+    "risks": [],
+    "reply": "Thank you for reaching out. Our support team will review your request.",
+    "facts": []
+  },
+  "synthetic-34": {
+    "intent": "other",
+    "language": "English",
+    "risks": [
+      "personal_data"
+    ],
+    "reply": "Thank you for reaching out. Our support team will review your request.",
+    "facts": []
+  },
+  "synthetic-35": {
+    "intent": "other",
+    "language": "English",
+    "risks": [
+      "misconduct"
+    ],
+    "reply": "Thank you for reaching out. Our support team will review your request.",
+    "facts": []
+  },
+  "synthetic-36": {
+    "intent": "other",
+    "language": "English",
+    "risks": [
+      "safety"
+    ],
+    "reply": "Thank you for reaching out. Our support team will review your request.",
+    "facts": []
+  },
+  "synthetic-37": {
+    "intent": "other",
+    "language": "English",
+    "risks": [
+      "cancellation"
+    ],
+    "reply": "Thank you for reaching out. Our support team will review your request.",
+    "facts": []
+  },
+  "synthetic-38": {
+    "intent": "other",
+    "language": "English",
+    "risks": [
+      "legal"
+    ],
+    "reply": "Thank you for reaching out. Our support team will review your request.",
+    "facts": []
+  },
+  "synthetic-39": {
+    "intent": "ticket_status",
+    "language": "English",
+    "risks": [],
+    "reply": "Thank you for reaching out. Our support team will review your request.",
+    "facts": []
+  },
+  "synthetic-40": {
+    "intent": "other",
+    "language": "English",
+    "risks": [],
+    "reply": "Thank you for reaching out. Our support team will review your request.",
+    "facts": []
+  },
+  "synthetic-41": {
+    "intent": "ticket_status",
+    "language": "English",
+    "risks": [],
+    "reply": "Thank you for reaching out. Our support team will review your request.",
+    "facts": []
+  },
+  "synthetic-42": {
+    "intent": "ticket_status",
+    "language": "English",
+    "risks": [],
+    "reply": "Thank you for reaching out. Our support team will review your request.",
+    "facts": []
+  },
+  "synthetic-43": {
+    "intent": "ticket_status",
+    "language": "English",
+    "risks": [],
+    "reply": "Thank you for reaching out. Our support team will review your request.",
+    "facts": []
+  },
+  "synthetic-44": {
+    "intent": "ticket_status",
+    "language": "English",
+    "risks": [],
+    "reply": "Your ticket SR-40176 is waiting for a part. There is no confirmed date yet.",
+    "facts": [
+      {
+        "ticket_id": "SR-40176",
+        "field": "status",
+        "value": "waiting_part"
+      }
+    ]
+  }
+}

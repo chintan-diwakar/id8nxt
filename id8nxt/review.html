@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Review inbox | id8nxt</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f6f4;color:#202d2c;font:15px/1.55 system-ui}header,main{max-width:1160px;margin:auto;padding:22px 4vw}header,nav,footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{justify-content:space-between;border-bottom:1px solid #d8dedb}b{font-size:22px;letter-spacing:-1px}small,label{font-weight:600;color:#526461}#mode{background:#ffedc4;color:#714914;padding:6px 12px;border-radius:6px}h1{font-size:32px;letter-spacing:-1px;margin:0 0 14px}button,select,textarea{font:inherit;color:inherit;border:1px solid #ccd6d2;background:white;border-radius:7px;padding:10px 14px;min-height:44px}button,select{cursor:pointer}button:hover{border-color:#117164}section{display:grid;grid-template-columns:minmax(240px,34%) 1fr;background:white;border:1px solid #dbe2de;border-radius:12px;overflow:hidden;margin-top:18px}aside{max-height:65vh;overflow:auto;border-right:1px solid #dbe2de}aside button{width:100%;display:block;text-align:left;border:0;border-radius:0;border-bottom:1px solid #e1e7e3;padding:15px 20px;overflow-wrap:anywhere}aside button[aria-current=true]{background:#e3f3ed;box-shadow:inset 4px 0 #167465}article{min-width:0;padding:clamp(16px,3vw,36px);overflow-wrap:anywhere}h2{margin:0;font-size:22px}p{white-space:pre-wrap}#reason{background:#f4f5f1;padding:12px;font-size:14px;border-radius:6px}textarea{width:100%;display:block;margin:8px 0 16px;resize:vertical;min-height:155px}#approve{background:#116458;color:white;border:none}#reject{color:#992f21}#notice{color:#913726}select{max-width:100%}@media(max-width:680px){section{display:block}aside{max-height:155px;border-bottom:1px solid #dbe2de}footer button{flex:1;padding:10px 6px}main{padding-top:12px}h1{font-size:26px}textarea{font-size:16px}}
+</style>
+<header><b>id8nxt &nbsp; <small>Support</small></b><span id="mode"></span></header>
+<main><h1>Review inbox</h1>
+<nav><select id="filter" aria-label="Filter messages"><option>Pending</option><option>Would auto-send</option><option>Other routes</option><option>All messages</option></select><span id="count"></span></nav>
+<section><aside></aside><article><h2></h2><p id="body"></p><p id="reason"></p>
+<label for="draft">Reply draft</label><textarea id="draft" maxlength="6000"></textarea>
+<footer><button id="approve">Approve</button><button id="edit">Save edit</button><button id="reject">Reject</button></footer>
+<small id="hint"></small></article></section><p role="status" id="notice"></p></main>
+<script>
+const el=s=>document.querySelector(s),draft=el('#draft'),filter=el('#filter')
+let rows=[],current
+const route=r=>r.suggested_route||r.lane
+const pending=r=>route(r)==='approval'&&['pending','edited'].includes(r.review_status)
+function show(r,btn){
+ current=r
+ document.querySelectorAll('aside button').forEach(b=>b.setAttribute('aria-current',b===btn))
+ el('h2').textContent=r.subject||'No subject'
+ el('#body').textContent=r.body
+ el('#reason').textContent=[r.review_status,...r.reasons,...Object.entries(r.ticket_age_seconds).map(([id,s])=>id+' data age '+Math.round(s/60)+' min')].join(' · ').replaceAll('_',' ')
+ draft.value=r.draft
+ draft.readOnly=!pending(r)
+ el('footer').style.display=pending(r)?'flex':'none'
+ el('#hint').textContent=pending(r)?'Approval saves the reply for separate dispatch.':route(r).replaceAll('_',' ')
+}
+function render(){
+ const list=rows.filter(r=>[pending(r),r.would_auto_send,route(r)!=='approval',true][filter.selectedIndex])
+ el('#count').textContent=list.length+' of '+rows.length+' messages'
+ el('article').hidden=!list.length
+ el('aside').replaceChildren()
+ list.forEach((r,i)=>{
+ const b=document.createElement('button'),tag=document.createElement('small')
+ tag.textContent=r.would_auto_send?'Would auto-send':route(r)!=='approval'?route(r).replaceAll('_',' '):r.review_status
+ b.append(r.subject||'No subject',document.createElement('br'),tag)
+ b.onclick=()=>show(r,b)
+ el('aside').append(b)
+ if(!i)show(r,b)
+ })
+}
+async function load(){
+ if(location.protocol==='file:'){el('#notice').textContent='Run make review and open http://127.0.0.1:8765 to review messages.';return}
+ const data=await (await fetch('/queue')).json()
+ rows=data.rows
+ el('#mode').textContent=(rows[0]?.metrics?.source==='synthetic'?'Synthetic demo · ':'')+(data.auto?'Auto-send enabled':'Watch only')
+ render()
+}
+filter.onchange=render
+el('footer').onclick=async e=>{
+ if(!e.target.id)return
+ const res=await fetch('/review',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:current.id,version:current.version,action:e.target.id,draft:draft.value})})
+ el('#notice').textContent=res.ok?'Review saved.':await res.json()
+ if(res.ok)await load()
+}
+load()
+</script></html>

@@ -1,0 +1,1 @@
+{"gates":[{"dir":".","dirtyGlob":".*","check":"make test"}]}
